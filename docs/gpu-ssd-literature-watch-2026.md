@@ -308,6 +308,12 @@
 - 概要: eBPFと物理アドレスによる対応付けで、cuFile/POSIXの操作とNVMe commandを非同期I/Oでも追跡するGDS解析方式。KvikIO、NIXL、HDF5で未検出のfallback、4倍のdevice I/O増幅、22倍のtail latency増大を特定。GPU-issued NVMeの実装ではなく既存GDSの診断技術。
 - 評価: A
 
+### TailGuard-GDS: Tail-Safe Control of GPU Storage Data Movement
+- 公開日: 2026-11-13
+- リンク: [一次資料 / 公式資料](https://arxiv.org/abs/2611.17824)
+- 概要: NVMe SSDとGPU間の転送について、GDSとhost staging、要求サイズ、並列度、配置を実行フェーズごとに選択しtail latencyを最小化する方式。8基のH100で評価し、固定GDS比でZeRO-3のstep p95を28.4〜42.6%削減。GPU-issued NVMeではなく既存I/O経路の動的選択を最適化する。
+- 評価: A
+
 ## B
 
 ### Real Long-Term Memory for AI: A 50-Million-Token Window That Is Faster and Cheaper Than Recompute
