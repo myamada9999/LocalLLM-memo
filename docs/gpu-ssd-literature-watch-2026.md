@@ -84,6 +84,18 @@
 - 概要: GPUがNVMe-oF/RDMA command生成、NIC doorbell操作、completion処理を直接実行するremote flash I/O方式。doorbell集約、batched CQ polling、GPU page cacheでCPU control-pathとSM spin-waitを抑制し、200Gb/s InfiniBandで4KB read最大1.77 MIOPS、host CPU使用率0.37%、SM占有約1%を報告。BaM local SSDおよびBlueField-3経由方式とも比較し、SSD firmware変更不要。
 - 評価: S
 
+### The GPU Changes Everything: Rethinking GPU I/O Stack at Massive Scale
+- 公開日: 2026-11（ATC 2026）
+- リンク: [一次資料 / 公式資料](https://doi.org/10.1145/3828523.3857013)
+- 概要: ShaperIOはGPU-issued NVMe I/Oに対し、LBA順の要求整列・結合、doorbell集約、victim bufferによるcache evictionの分離、admission controlを導入する。BaM/AGILEと比較し、多数のGPU threadによる並行書込みがSSD内部配置と後続read性能を悪化させる問題を扱う。GNNやgraph処理も評価。
+- 評価: S
+
+### GPipeANN: Taming Throughput-Latency Tradeoff in GPU-SSD ANNS
+- 公開日: 2026-11（ATC 2026）
+- リンク: [一次資料 / 公式資料](https://atc.sigops.org/2026/schedule.html)
+- 概要: GPU kernel内でgraph ANNSのhop境界ごとにquery contextを切り替え、SSD I/O待ちと距離計算を重畳する方式。旧称Quiver。公開artifactではA100 40GBと4台のNVMe SSDでSIFT-1Bの104.5K QPSおよびP99 2.94ms（Recall@10 0.90）を報告。SPDK backendを利用するためGPU-issued NVMeそのものとは区別する。
+- 評価: S
+
 ## A
 
 ### GIDS: Accelerating Sampling and Aggregation Operations in GNN Frameworks with GPU Initiated Direct Storage Accesses
